@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: magic-ai-studio-agnes
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AGNES_API_KEY
+        sync: false
+      - key: AGNES_VIDEO_MODEL
+        value: agnes-video-2.5-flash
+      - key: ALLOWED_ORIGINS
+        value: https://kidoguj.github.io
